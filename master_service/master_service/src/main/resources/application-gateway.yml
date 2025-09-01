@@ -1,0 +1,47 @@
+#server:
+#  port: 7081
+#
+#spring:
+#   cloud:
+#      gateway:
+#         globalcors:
+#            corsConfigurations:
+#               '[/**]':
+#                  allowedOrigins: "*"
+#                  allowedMethods: "*"
+#                  allowedHeaders: "*"
+#
+#         routes:
+#         -  id: mdm
+#            uri: http://localhost:7083/
+#            predicates:
+#            - Path=/manndeshibs/mdm/**
+#            filters:
+#            - AddRequestHeader=first-request, first-request-header
+#            - AddResponseHeader=first-response, first-response-header
+#            - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin Access-Control-Allow-Headers
+#         -  id: core
+#            uri: http://localhost:7084/
+#            predicates:
+#            - Path=/manndeshibs/core/**
+#            filters:
+#            - AddRequestHeader=second-request, second-request-header
+#            - AddResponseHeader=second-response, second-response-header
+#            - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin Access-Control-Allow-Headers
+#         -  id: report
+#            uri: http://localhost:7085/
+#            predicates:
+#            - Path=/manndeshibs/reports/**
+#            filters:
+#            - AddRequestHeader=second-request, second-request-header
+#            - AddResponseHeader=second-response, second-response-header
+#            - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin Access-Control-Allow-Headers
+#         -  id: login
+#            uri: http://localhost:7082/
+#            predicates:
+#            - Path=/oauth/**
+#            filters:
+#            - AddRequestHeader=second-request, second-request-header
+#            - AddResponseHeader=second-response, second-response-header
+#            - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin Access-Control-Allow-Headers
+#
