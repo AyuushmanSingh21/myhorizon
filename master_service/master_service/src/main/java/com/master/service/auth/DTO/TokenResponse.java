@@ -1,15 +1,10 @@
 package com.master.service.auth.DTO;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class TokenResponse {
-    private String tokenType;
-    private String accessToken;
-    private String refreshToken;
-    private int expiresIn;
-}
+public record TokenResponse(
+        @JsonProperty("token_type") String tokenType,
+        @JsonProperty("access_token") String accessToken,
+        @JsonProperty("refresh_token") String refreshToken,
+        @JsonProperty("expires_in") int expiresIn
+) { }

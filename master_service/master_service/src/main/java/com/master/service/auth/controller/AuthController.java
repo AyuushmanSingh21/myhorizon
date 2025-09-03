@@ -2,6 +2,7 @@ package com.master.service.auth.controller;
 
 import com.master.service.auth.DTO.TokenResponse;
 import com.master.service.auth.service.AuthService;
+import com.master.service.auth.Exception.OAuth2Exception;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,11 +23,20 @@ public class AuthController {
         try {
             TokenResponse tokenResponse = authService.authenticateAndGenerateToken(params);
             return ResponseEntity.ok(tokenResponse);
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
+        } catch (OAuth2Exception ex) {
+            return ResponseEntity
+                    .badRequest()
+                    .body(Map.of(
+                            "error", ex.getErrorCode(),
+                            "error_description", ex.getDescription()
+                    ));
         } catch (Exception ex) {
-            ex.printStackTrace();
-            return ResponseEntity.internalServerError().body(Map.of("error", "Internal error"));
+            return ResponseEntity
+                    .internalServerError()
+                    .body(Map.of(
+                            "error", "server_error",
+                            "error_description", "Internal server error"
+                    ));
         }
     }
 }
