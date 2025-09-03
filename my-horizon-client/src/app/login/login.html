@@ -1,0 +1,32 @@
+<div class="login-main-container">
+  <div class="login-container">
+    <h2 class="heading">Welcome to My Horizon</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput placeholder="cdzff" id="email" type="email" formControlName="email" />
+        <mat-error *ngIf="email?.errors?.['required']">Email is required.</mat-error>
+        <mat-error *ngIf="email?.errors?.['email']">Invalid email format.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password" />
+        <button mat-icon-button matSuffix (click)="togglePasswordVisibility()" type="button">
+          <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="password?.errors?.['required']">Password is required.</mat-error>
+        <mat-error *ngIf="!password?.errors?.['required'] && password?.errors?.['minlength']">Password should be at least 8 characters.</mat-error>
+        <mat-error *ngIf="!password?.errors?.['required'] && !password?.errors?.['minlength'] && password?.errors?.['pattern']">Password must contain at least 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character.</mat-error>
+      </mat-form-field>
+
+      <div class="login-button-container">
+        <button class="login-button" mat-raised-button color="primary" type="submit">Login</button>
+      </div>
+
+    </form>
+    <a href="#" class="forgot-password-link">Forgot password?</a>
+  </div>
+</div>

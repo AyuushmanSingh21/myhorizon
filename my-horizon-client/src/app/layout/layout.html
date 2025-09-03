@@ -1,0 +1,17 @@
+<header class="app-header">
+  <div class="header-left">
+    <!-- <img src="assets/logo.png" alt="Company Logo" class="logo" /> -->
+    <span class="app-title">MyApp Portal</span>
+  </div>
+
+  <nav class="header-right">
+    <a class="header-link" routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <!-- <a class="header-link" routerLink="/profile" routerLinkActive="active-link">Profile</a>
+    <a class="header-link" routerLink="/settings" routerLinkActive="active-link">Settings</a> -->
+    <a class="header-link" (click)="logout()">Logout</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>
