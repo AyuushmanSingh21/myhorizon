@@ -16,39 +16,38 @@ public class CenterDimEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "center_id")
-    private Long centerId;
+    private int centerId;
 
-    @Column(name = "center_code", nullable = false, length = 10, unique = true)
+    @Column(name = "center_code", nullable = false, length = 50, unique = true)
     private String centerCode;
 
-    @Column(name = "center_name", nullable = false, length = 100)
+    @Column(name = "center_name", length = 45)
     private String centerName;
 
-//  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @Column(name = "city_id", nullable = true)
-    private int cityId;
+    @Column(name = "city_id")
+    private Integer cityId;
 
-    @Column(name = "city_name", nullable = true)
+    @Column(name = "city_name", length = 100)
     private String cityName;
 
-    @Column(name = "state_name", nullable = true)
+    @Column(name = "state_name", length = 100)
     private String stateName;
 
-    @Column(name = "country_name", nullable = true)
+    @Column(name = "country_name", length = 100)
     private String countryName;
 
-    @Column(name = "zip_code", length = 10)
-    private String zipCode;
+    @Column(name = "zip_code", nullable = false)
+    private int zipCode;
 
-    @Column(name = "created_by", nullable = false)
-    private Long createdBy;
+    @Column(name = "created_by", length = 5)
+    private String createdBy;
 
-    @Column(name = "updated_by", nullable = false)
-    private Long updatedBy;
+    @Column(name = "updated_by", length = 5)
+    private String updatedBy;
 
-    @Column(name = "created_date", nullable = false)
+    @Column(name = "created_date")
     private LocalDateTime createdDate;
 
-    @Column(name = "updated_date", nullable = false)
+    @Column(name = "updated_date")
     private LocalDateTime updatedDate;
 }

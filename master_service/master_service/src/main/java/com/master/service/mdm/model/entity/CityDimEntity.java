@@ -14,12 +14,12 @@ public class CityDimEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "city_id")
-    private Long cityId;
+    private int cityId;
 
-    @Column(name = "city_code", nullable = false, length = 10, unique = true)
+    @Column(name = "city_code", nullable = false, length = 50, unique = true)
     private String cityCode;
 
-    @Column(name = "city_name", nullable = false, length = 100)
+    @Column(name = "city_name", length = 45)
     private String cityName;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

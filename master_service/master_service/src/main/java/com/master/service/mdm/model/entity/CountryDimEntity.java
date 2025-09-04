@@ -8,16 +8,17 @@ import lombok.*;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class CountryDimEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "country_id", updatable = false, nullable = false)
-    private Long countryId;
+    @Column(name = "country_id", nullable = false)
+    private int countryId;
 
-    @Column(name = "country_code", nullable = false, unique = true, length = 10)
+    @Column(name = "country_code", nullable = false, unique = true, length = 50) // match DB
     private String countryCode;
 
-    @Column(name = "country_name", nullable = false, length = 100)
+    @Column(name = "country_name", length = 45) // match DB
     private String countryName;
 }

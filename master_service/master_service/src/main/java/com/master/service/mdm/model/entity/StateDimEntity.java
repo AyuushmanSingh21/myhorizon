@@ -14,16 +14,16 @@ public class StateDimEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "state_id")
-    private Long stateId;
+    @Column(name = "state_id", updatable = false, nullable = false)
+    private int stateId;
 
-    @Column(name = "state_code", nullable = false, length = 10, unique = true)
+    @Column(name = "state_code", nullable = false, length = 50)
     private String stateCode;
 
-    @Column(name = "state_name", nullable = false, length = 100)
+    @Column(name = "state_name", length = 45)
     private String stateName;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "country_id", nullable = false, updatable = false)
+    @JoinColumn(name = "country_id", nullable = false)
     private CountryDimEntity country;
 }
