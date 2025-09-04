@@ -58,7 +58,7 @@ public class AuthService {
         AppUserEntity user = userRepository.getAppUserByEmail(username)
                 .orElseThrow(() -> new OAuth2Exception("invalid_grant", "User not found"));
 
-        if (!user.getPassword().equals(credential)) {
+        if (!user.getAuthValue().equals(credential)) {
             throw new OAuth2Exception("invalid_grant", "Invalid credentials");
         }
 

@@ -42,7 +42,7 @@ public class AppUserEntity extends UtilityModel {
 	private String emailId;
 
 	@Column(name = "password", nullable = true, length = 45)
-	private String password;
+	private String authValue;
 
 	@Column(name = "contact_no", nullable = true, length = 10)
 	private String contactNo;
