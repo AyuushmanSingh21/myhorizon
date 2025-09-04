@@ -19,10 +19,13 @@ public class TokenRequest {
     private String clientId;
 
     @JsonProperty("client_secret")
-    private String clientSecret;
+    private String clientSecretValue;
 
-    private String username;
-    private String password;
+    @JsonProperty("username")
+    private String userName;
+
+    @JsonProperty("password")
+    private String userPassword;
 
     @JsonProperty("refresh_token")
     private String refreshToken;
