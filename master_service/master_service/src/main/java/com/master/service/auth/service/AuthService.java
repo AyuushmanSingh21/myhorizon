@@ -31,10 +31,10 @@ public class AuthService {
     public TokenResponse authenticateAndGenerateToken(TokenRequest request) {
         String grantType = request.getGrantType();
         String clientId = request.getClientId();
-        String providedSecret = request.getClientSecretValue();
+        String clientSecretValue = request.getClientSecretValue();
 
         if (!clientProps.getClientId().equals(clientId) ||
-                !clientProps.getClientSecret().equals(providedSecret)) {
+                !clientProps.getClientSecret().equals(clientSecretValue)) {
             throw new OAuth2Exception("invalid_client", "Invalid client credentials");
         }
 
@@ -48,17 +48,17 @@ public class AuthService {
     }
 
     private TokenResponse handlePasswordGrant(TokenRequest request) {
-        String username = request.getUserName();
-        String providedPassword = request.getUserPassword();
+        String username = request.getLoginId();
+        String credential = request.getCredential();
 
-        if (username == null || providedPassword == null) {
+        if (username == null || credential == null) {
             throw new OAuth2Exception("invalid_request", "Missing username or password");
         }
 
         AppUserEntity user = userRepository.getAppUserByEmail(username)
                 .orElseThrow(() -> new OAuth2Exception("invalid_grant", "User not found"));
 
-        if (!user.getPassword().equals(providedPassword)) {
+        if (!user.getPassword().equals(credential)) {
             throw new OAuth2Exception("invalid_grant", "Invalid credentials");
         }
 

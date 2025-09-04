@@ -22,10 +22,10 @@ public class TokenRequest {
     private String clientSecretValue;
 
     @JsonProperty("username")
-    private String userName;
+    private String loginId;
 
     @JsonProperty("password")
-    private String userPassword;
+    private String credential;
 
     @JsonProperty("refresh_token")
     private String refreshToken;
