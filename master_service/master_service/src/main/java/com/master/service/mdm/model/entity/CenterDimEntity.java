@@ -24,9 +24,18 @@ public class CenterDimEntity {
     @Column(name = "center_name", nullable = false, length = 100)
     private String centerName;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "city_id", nullable = false)
-    private CityDimEntity city;
+//  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @Column(name = "city_id", nullable = true)
+    private int cityId;
+
+    @Column(name = "city_name", nullable = true)
+    private String cityName;
+
+    @Column(name = "state_name", nullable = true)
+    private String stateName;
+
+    @Column(name = "country_name", nullable = true)
+    private String countryName;
 
     @Column(name = "zip_code", length = 10)
     private String zipCode;

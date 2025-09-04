@@ -1,46 +1,55 @@
 package com.master.service.auth.service;
 
+import com.master.service.auth.DTO.TokenRequest;
+import com.master.service.auth.DTO.TokenResponse;
+import com.master.service.auth.exception.OAuth2Exception;
+import com.master.service.auth.config.OAuthClientProperties;
+import com.master.service.auth.config.JwtTokenProperties;
 import com.master.service.auth.model.AppUserEntity;
 import com.master.service.auth.repository.AppUserRepository;
-import com.master.service.auth.Exception.OAuth2Exception;
-import com.master.service.auth.DTO.TokenResponse;
 import io.jsonwebtoken.*;
 import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 @Service
 public class AuthService {
 
     private final AppUserRepository userRepository;
     private final TokenService tokenService;
+    private final OAuthClientProperties clientProps;
+    private final JwtTokenProperties jwtProps;
 
-    public AuthService(AppUserRepository userRepository, TokenService tokenService) {
+    public AuthService(AppUserRepository userRepository,
+                       TokenService tokenService,
+                       OAuthClientProperties clientProps,
+                       JwtTokenProperties jwtProps) {
         this.userRepository = userRepository;
         this.tokenService = tokenService;
+        this.clientProps = clientProps;
+        this.jwtProps = jwtProps;
     }
 
-    public TokenResponse authenticateAndGenerateToken(Map<String, String> params) {
-        String grantType = params.get("grant_type");
-        String clientId = params.get("client_id");
-        String clientSecret = params.get("client_secret");
+    public TokenResponse authenticateAndGenerateToken(TokenRequest request) {
+        String grantType = request.getGrantType();
+        String clientId = request.getClientId();
+        String clientSecret = request.getClientSecret();
 
-        if (!"app-client".equals(clientId) || !"app-secret".equals(clientSecret)) {
+        if (!clientProps.getClientId().equals(clientId) ||
+                !clientProps.getClientSecret().equals(clientSecret)) {
             throw new OAuth2Exception("invalid_client", "Invalid client credentials");
         }
 
         if ("password".equalsIgnoreCase(grantType)) {
-            return handlePasswordGrant(params);
+            return handlePasswordGrant(request);
         } else if ("refresh_token".equalsIgnoreCase(grantType)) {
-            return handleRefreshGrant(params);
+            return handleRefreshGrant(request);
         } else {
             throw new OAuth2Exception("unsupported_grant_type", "Unsupported grant_type: " + grantType);
         }
     }
 
-    private TokenResponse handlePasswordGrant(Map<String, String> params) {
-        String username = params.get("username");
-        String password = params.get("password");
+    private TokenResponse handlePasswordGrant(TokenRequest request) {
+        String username = request.getUsername();
+        String password = request.getPassword();
 
         if (username == null || password == null) {
             throw new OAuth2Exception("invalid_request", "Missing username or password");
@@ -56,11 +65,12 @@ public class AuthService {
         String accessToken = tokenService.generateAccessToken(username);
         String refreshToken = tokenService.generateRefreshToken(username);
 
-        return new TokenResponse("bearer", accessToken, refreshToken, TokenService.ACCESS_TOKEN_VALIDITY_SECONDS);
+        return new TokenResponse("bearer", accessToken, refreshToken,
+                (int) jwtProps.getAccessSeconds());
     }
 
-    private TokenResponse handleRefreshGrant(Map<String, String> params) {
-        String refreshToken = params.get("refresh_token");
+    private TokenResponse handleRefreshGrant(TokenRequest request) {
+        String refreshToken = request.getRefreshToken();
         if (refreshToken == null) {
             throw new OAuth2Exception("invalid_request", "Missing refresh_token");
         }
@@ -78,7 +88,8 @@ public class AuthService {
             String newAccessToken = tokenService.generateAccessToken(username);
             String newRefreshToken = tokenService.generateRefreshToken(username);
 
-            return new TokenResponse("bearer", newAccessToken, newRefreshToken, TokenService.ACCESS_TOKEN_VALIDITY_SECONDS);
+            return new TokenResponse("bearer", newAccessToken, newRefreshToken,
+                    (int) jwtProps.getAccessSeconds());
         } catch (ExpiredJwtException e) {
             throw new OAuth2Exception("invalid_grant", "Refresh token expired");
         } catch (JwtException e) {

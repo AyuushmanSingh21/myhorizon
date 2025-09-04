@@ -1,9 +1,29 @@
 package com.master.service.auth.DTO;
 
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class TokenRequest {
+
+    @NotBlank
+    @JsonProperty("grant_type")
+    private String grantType;
+
+    @NotBlank
+    @JsonProperty("client_id")
+    private String clientId;
+
+    @JsonProperty("client_secret")
+    private String clientSecret;
+
     private String username;
     private String password;
+
+    @JsonProperty("refresh_token")
+    private String refreshToken;
 }

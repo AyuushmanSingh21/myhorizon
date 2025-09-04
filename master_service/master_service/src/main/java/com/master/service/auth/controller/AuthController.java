@@ -1,8 +1,10 @@
 package com.master.service.auth.controller;
 
+import com.master.service.auth.DTO.TokenRequest;
 import com.master.service.auth.DTO.TokenResponse;
+import com.master.service.auth.exception.OAuth2Exception;
 import com.master.service.auth.service.AuthService;
-import com.master.service.auth.Exception.OAuth2Exception;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,10 +20,10 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @PostMapping("/token")
-    public ResponseEntity<?> getToken(@RequestBody Map<String, String> params) {
+    @PostMapping(value = "/token", consumes = "application/json")
+    public ResponseEntity<?> getToken(@Valid @RequestBody TokenRequest request) {
         try {
-            TokenResponse tokenResponse = authService.authenticateAndGenerateToken(params);
+            TokenResponse tokenResponse = authService.authenticateAndGenerateToken(request);
             return ResponseEntity.ok(tokenResponse);
         } catch (OAuth2Exception ex) {
             return ResponseEntity
@@ -38,5 +40,10 @@ public class AuthController {
                             "error_description", "Internal server error"
                     ));
         }
+    }
+
+    @PostMapping(value = "/token", consumes = "application/x-www-form-urlencoded")
+    public ResponseEntity<?> getTokenFromForm(TokenRequest request) {
+        return getToken(request);
     }
 }
