@@ -1,0 +1,13 @@
+<nav aria-label="breadcrumb">
+  <ul class="breadcrumb">
+    <li *ngFor="let breadcrumb of breadcrumbs; let last = last" class="breadcrumb-item" [class.active]="last">
+      <ng-container *ngIf="!last">
+        <a class="breadcrumb-link" [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+        <a>&nbsp;>&nbsp;</a>
+      </ng-container>
+      <ng-container *ngIf="last">
+        {{ breadcrumb.label }}
+      </ng-container>
+    </li>
+  </ul>
+</nav>

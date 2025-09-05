@@ -6,7 +6,7 @@
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Email</mat-label>
-        <input matInput placeholder="cdzff" id="email" type="email" formControlName="email" />
+        <input matInput id="email" type="email" formControlName="email" />
         <mat-error *ngIf="email?.errors?.['required']">Email is required.</mat-error>
         <mat-error *ngIf="email?.errors?.['email']">Invalid email format.</mat-error>
       </mat-form-field>

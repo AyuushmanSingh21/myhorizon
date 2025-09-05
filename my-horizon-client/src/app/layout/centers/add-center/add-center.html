@@ -1,0 +1,49 @@
+<div class="add-heading">
+    <h2>Add Center</h2>
+</div>
+<form [formGroup]="centerForm" (ngSubmit)="onSubmit()" class="center-form">
+
+    <div class="form-row">
+        <mat-form-field appearance="fill" class="half-width">
+            <mat-label>Zip Code</mat-label>
+            <input matInput type="number" formControlName="zipCode" placeholder="Enter 6-digit Zip Code">
+            <mat-error *ngIf="centerForm.get('zipCode')?.invalid">Valid 6-digit Zip Code required</mat-error>
+        </mat-form-field>
+    </div>
+
+    <div *ngIf="this.centerForm.get('zipCode')?.valid">
+        <div class="form-row">
+            <mat-form-field appearance="fill" class="half-width">
+                <mat-label>Center Name</mat-label>
+                <input matInput type="text" formControlName="centerName" placeholder="Enter Center Name">
+                <mat-error *ngIf="centerForm.get('centerName')?.invalid">Valid Center Name required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="half-width">
+                <mat-label>City Name</mat-label>
+                <mat-select formControlName="cityName">
+                    <mat-option *ngFor="let city of cities" [value]="city">{{ city }}</mat-option>
+                </mat-select>
+                <mat-error *ngIf="centerForm.get('cityName')?.invalid">Valid City Name required</mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="form-row">
+            <mat-form-field appearance="fill" class="half-width">
+                <mat-label>State</mat-label>
+                <input matInput type="text" formControlName="state">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="half-width">
+                <mat-label>Country</mat-label>
+                <input matInput type="text" formControlName="country">
+            </mat-form-field>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <button mat-raised-button matButton="filled" color="primary" type="submit">Add</button>
+        <button mat-raised-button matButton="tonal" (click)="navigateToCenter()" color="primary" type="button">Cancel</button>
+    </div>
+
+</form>

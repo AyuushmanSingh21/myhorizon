@@ -1,0 +1,18 @@
+.breadcrumb {
+  display: flex;
+  background: none;
+  padding: 8px 16px;
+  margin: 0;
+  list-style-type: none;
+  background: #e4b2f8;
+  border-radius: 10px;
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+}
+
+.breadcrumb-link {
+  font-weight: bold;
+  color: #2100ef;
+}
