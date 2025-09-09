@@ -13,6 +13,7 @@ public class CenterDimResponse {
     private int centerId;
     private String centerCode;
     private String centerName;
+    private int cityId;
     private String cityName;
     private String stateName;
     private String countryName;
