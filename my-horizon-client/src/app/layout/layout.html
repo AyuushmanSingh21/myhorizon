@@ -1,17 +1,48 @@
 <header class="app-header">
   <div class="header-left">
-    <!-- <img src="assets/logo.png" alt="Company Logo" class="logo" /> -->
-    <span class="app-title">MyApp Portal</span>
+    <mat-icon class="sidebar-icon" (click)="toggleSidenav()">menu</mat-icon>
+    <img src="assets/images/Acc_Logo_White_Purple_RGB.png" alt="Company Logo" class="logo" />
+    <span *ngIf="screenName !== 'mobile'" class="app-title">My Horizon</span>
   </div>
 
   <nav class="header-right">
-    <a class="header-link" routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
-    <!-- <a class="header-link" routerLink="/profile" routerLinkActive="active-link">Profile</a>
-    <a class="header-link" routerLink="/settings" routerLinkActive="active-link">Settings</a> -->
-    <a class="header-link" (click)="logout()">Logout</a>
+    <!-- <a class="header-link" routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a> -->
+    <!-- <a class="header-link" routerLink="/profile" routerLinkActive="active-link">Profile</a>-->
+    <a *ngIf="screenName !== 'tablet' && screenName !== 'mobile'" class="header-link">{{userName}}</a> 
+    <a class="header-link" (click)="logout()">
+      <ng-container *ngIf="screenName === 'tablet' || screenName === 'laptop'">Logout</ng-container>
+      <mat-icon *ngIf="screenName === 'mobile'">exit_to_app</mat-icon></a>
   </nav>
 </header>
 
-<main class="app-main">
-  <router-outlet></router-outlet>
-</main>
+<div class="main-container">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav class="layout-sidenav" #sidenav mode="over" [(opened)]="isExpanded" (backdropClick)="closeSidenav()">
+      <mat-nav-list>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Dashboard</mat-panel-title>
+          </mat-expansion-panel-header>
+          <a mat-list-item routerLink="dashboard">Dashboard</a>
+        </mat-expansion-panel>
+      </mat-nav-list>
+      <mat-nav-list>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Master Data Management</mat-panel-title>
+          </mat-expansion-panel-header>
+          <a mat-list-item routerLink="centers">Explore Centers</a>
+          <a mat-list-item routerLink="skills">Explore Skills</a>
+        </mat-expansion-panel>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <div class="content">
+        <app-breadcrumb></app-breadcrumb>
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+</div>

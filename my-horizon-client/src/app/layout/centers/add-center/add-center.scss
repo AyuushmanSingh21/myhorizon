@@ -1,0 +1,28 @@
+
+.add-heading{
+    padding-left: 23px;
+}
+
+.center-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.half-width {
+  flex: 0 1 48%;
+  min-width: 200px;
+}
+/* Remove spinner arrows in Chrome, Safari, Edge */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Non-standard but widely supported */
+  margin: 0;
+}
