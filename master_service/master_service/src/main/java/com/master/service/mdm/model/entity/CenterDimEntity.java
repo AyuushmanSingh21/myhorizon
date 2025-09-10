@@ -39,10 +39,10 @@ public class CenterDimEntity {
     @Column(name = "zip_code", nullable = false)
     private int zipCode;
 
-    @Column(name = "created_by", length = 5)
+    @Column(name = "created_by", length = 5, insertable = false)
     private String createdBy;
 
-    @Column(name = "updated_by", length = 5)
+    @Column(name = "updated_by", length = 5, insertable = false)
     private String updatedBy;
 
     @Column(name = "created_date")
