@@ -8,4 +8,10 @@ import java.util.Optional;
 
 @Repository
 public interface CenterDimRepository extends JpaRepository<CenterDimEntity, Integer> {
+
+    Optional<CenterDimEntity> findByCenterNameAndZipCodeAndCityName(
+            String centerName, Integer zipCode, String cityName
+    );
+
+    Optional<CenterDimEntity> findTopByOrderByCenterIdDesc();
 }

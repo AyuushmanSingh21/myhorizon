@@ -24,4 +24,44 @@ public class CenterDimService {
                 .map(centerDimMapper::toResponse)
                 .toList();
     }
+
+    public CenterDimResponse saveCenter(CenterDimRequest request) {
+        // Check if center already exists
+        centerDimRepository.findByCenterNameAndZipCodeAndCityName(
+                request.getCenterName(), request.getZipCode(), request.getCityName()
+        ).ifPresent(existing -> {
+            throw new IllegalArgumentException(
+                    "Center already exists with same name, zip code, and city"
+            );
+        });
+
+        // Generate next center code
+        String nextCode = generateNextCenterCode();
+
+        // Map DTO -> Entity
+        CenterDimEntity entity = centerDimMapper.toEntity(request);
+        entity.setCenterCode(nextCode);
+        entity.setCreatedDate(LocalDateTime.now());
+        entity.setUpdatedDate(LocalDateTime.now());
+
+        // Save
+        CenterDimEntity saved = centerDimRepository.save(entity);
+
+        // Map Entity -> DTO
+        return centerDimMapper.toResponse(saved);
+    }
+
+    private String generateNextCenterCode() {
+        return centerDimRepository.findTopByOrderByCenterIdDesc()
+                .map(last -> {
+                    String lastCode = last.getCenterCode();
+                    try {
+                        int number = Integer.parseInt(lastCode.substring(1));
+                        return String.format("C%02d", number + 1);
+                    } catch (NumberFormatException ex) {
+                        return "C01";
+                    }
+                })
+                .orElse("C01");
+    }
 }

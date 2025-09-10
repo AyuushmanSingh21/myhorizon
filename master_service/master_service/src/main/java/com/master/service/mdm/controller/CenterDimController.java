@@ -12,15 +12,21 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/mdm/centers")
+@RequestMapping("/api/mdm")
 @RequiredArgsConstructor
 public class CenterDimController {
 
     private final CenterDimService centerDimService;
 
-    @GetMapping
+    @GetMapping("/centers")
     public ResponseEntity<List<CenterDimResponse>> getAllCenters() {
         return ResponseEntity.ok(centerDimService.getAllCenters());
     }
 
+    @PostMapping("/center")
+    public ResponseEntity<CenterDimResponse> saveCenter(@Valid @RequestBody CenterDimRequest request) {
+        CenterDimResponse response = centerDimService.saveCenter(request);
+        return ResponseEntity.created(URI.create("/api/mdm/center/" + response.getCenterId()))
+                .body(response);
+    }
 }

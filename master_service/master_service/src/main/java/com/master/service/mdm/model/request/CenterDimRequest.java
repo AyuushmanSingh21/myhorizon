@@ -19,9 +19,6 @@ public class CenterDimRequest {
     )
     private String centerName;
 
-    @NotNull(message = "City ID is required")
-    private Integer cityId;
-
     @NotBlank(message = "City name is required")
     @Pattern(
             regexp = "^[a-zA-Z0-9\\-/&(), ]+$",
@@ -45,8 +42,4 @@ public class CenterDimRequest {
 
     @NotNull(message = "Zip code is required")
     private Integer zipCode;
-
-    private String createdBy;
-
-    private String updatedBy;
 }
