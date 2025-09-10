@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 
@@ -6,7 +7,11 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  
+
+  changeDetection: ChangeDetectionStrategy.Default
+
 })
 export class App {
   protected readonly title = signal('my-horizon-client');

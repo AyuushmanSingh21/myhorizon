@@ -23,19 +23,19 @@ export const routes: Routes = [
     children: [
       { path: 'dashboard', component: Dashboard },
       {
-        path: 'centers',
+        path: 'master-data-management/centers',
         component: Centers
       },
       {
-        path: 'centers/add-center',
+        path: 'master-data-management/centers/add-center',
         component: AddCenter
       },
       {
-        path: 'skills',
+        path: 'master-data-management/skills',
         component: Exploreskill
       },
       {
-        path: "skills/add-skill",
+        path: "master-data-management/skills/add-skill",
         component: AddSkill
       }
     ]

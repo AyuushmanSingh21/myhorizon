@@ -1,7 +1,7 @@
 <header class="app-header">
   <div class="header-left">
     <mat-icon class="sidebar-icon" (click)="toggleSidenav()">menu</mat-icon>
-    <img src="assets/images/Acc_Logo_White_Purple_RGB.png" alt="Company Logo" class="logo" />
+    <img src="assets/images/Acc_Single_Logo_White_Purple_RGB.png" alt="Company Logo" class="logo" />
     <span *ngIf="screenName !== 'mobile'" class="app-title">My Horizon</span>
   </div>
 
@@ -31,8 +31,8 @@
           <mat-expansion-panel-header>
             <mat-panel-title>Master Data Management</mat-panel-title>
           </mat-expansion-panel-header>
-          <a mat-list-item routerLink="centers">Explore Centers</a>
-          <a mat-list-item routerLink="skills">Explore Skills</a>
+          <a mat-list-item routerLink="master-data-management/centers">Explore Centers</a>
+          <a mat-list-item routerLink="master-data-management/skills">Explore Skills</a>
         </mat-expansion-panel>
       </mat-nav-list>
     </mat-sidenav>

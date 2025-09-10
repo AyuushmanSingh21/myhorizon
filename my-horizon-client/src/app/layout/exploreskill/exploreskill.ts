@@ -53,6 +53,6 @@ export class Exploreskill implements AfterViewInit {
   }
 
   navigateToAddSkill(){
-    this.router.navigate(['/skills/add-skill']);
+    this.router.navigate(['/master-data-management/skills/add-skill']);
   }
 }
