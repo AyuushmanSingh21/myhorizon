@@ -5,8 +5,11 @@ import com.master.service.mdm.model.entity.CenterDimEntity;
 import com.master.service.mdm.model.request.CenterDimRequest;
 import com.master.service.mdm.model.response.CenterDimResponse;
 import com.master.service.mdm.repository.CenterDimRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -14,6 +17,9 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class CenterDimService {
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private final CenterDimRepository centerDimRepository;
     private final CenterDimMapper centerDimMapper;
@@ -25,6 +31,7 @@ public class CenterDimService {
                 .toList();
     }
 
+    @Transactional
     public CenterDimResponse saveCenter(CenterDimRequest request) {
         // Check if center already exists
         centerDimRepository.findByCenterNameAndZipCodeAndCityName(
@@ -46,6 +53,9 @@ public class CenterDimService {
 
         // Save
         CenterDimEntity saved = centerDimRepository.save(entity);
+
+        //Refresh to get DB-generated values
+        entityManager.refresh(saved);
 
         // Map Entity -> DTO
         return centerDimMapper.toResponse(saved);
