@@ -1,5 +1,6 @@
 <div class="add-heading">
-    <h2>Add Center</h2>
+    <h2 *ngIf="!editData">Add Center</h2>
+    <h2 *ngIf="editData">Update Center</h2>
 </div>
 <form [formGroup]="centerForm" (ngSubmit)="onSubmit()" class="center-form">
 
@@ -14,7 +15,6 @@
     <div class="spinner-container" *ngIf="isLoading">
         <mat-progress-spinner mode="indeterminate" diameter="40" color="primary"></mat-progress-spinner>
     </div>
-    <!-- {{this.centerForm.get('country')?.value}} -->
 
     <div *ngIf="!isLoading">
         <div class="form-row">
@@ -36,17 +36,18 @@
         <div class="form-row">
             <mat-form-field appearance="fill" class="half-width">
                 <mat-label>State</mat-label>
-                <input matInput type="text" formControlName="state">
+                <input matInput type="text" formControlName="stateName">
             </mat-form-field>
 
             <mat-form-field appearance="fill" class="half-width">
                 <mat-label>Country</mat-label>
-                <input matInput type="text" formControlName="country">
+                <input matInput type="text" formControlName="countryName">
             </mat-form-field>
         </div>
         
-        <div class="form-row">
-            <button mat-raised-button matButton="filled" color="primary" type="submit">Add</button>
+        <div class="form-row center-container">
+            <button *ngIf="!editData" mat-raised-button matButton="filled" color="primary" type="submit">Add</button>
+            <button *ngIf="editData" mat-raised-button matButton="filled" color="primary" type="submit">Update</button>
             <button mat-raised-button matButton="tonal" (click)="navigateToCenter()" color="primary"
             type="button">Cancel</button>
         </div>

@@ -8,6 +8,9 @@
   padding: 0.75rem 2rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 
   .header-left {
     display: flex;

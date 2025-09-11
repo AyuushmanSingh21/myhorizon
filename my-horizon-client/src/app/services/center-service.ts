@@ -10,36 +10,24 @@ export class CenterService {
   baseOpportUrl = environment.serviceUrl;
   getAllCenters: string = Constants.GET_ALL_CENTERS;
   addCenter: string = Constants.ADD_CENTERS;
+  editCenter: string = Constants.EDIT_CENTERS;
   postalCodeApi: string = Constants.POSTAL_CODE_API;
 
   constructor(private http: HttpClient){}
 
   getCenters() {
-    let header = new HttpHeaders()
-      .append('Access-Control-Allow-Origin', '*')
-      .append('Access-Control-Allow-Methods', '*')
-      .append('Access-Control-Allow-Headers', '*')
-      .append('Authorization', 'Bearer ' + '');
     const url = this.baseOpportUrl + this.getAllCenters;
-    const httpHeaders = header;
-    const options = {
-      headers: httpHeaders
-    };
-    return this.http.get<any>(url, options);
+    return this.http.get<any>(url);
   }
 
   addCenterData(value: any) {
-    let header = new HttpHeaders()
-      .append('Access-Control-Allow-Origin', '*')
-      .append('Access-Control-Allow-Methods', '*')
-      .append('Access-Control-Allow-Headers', '*')
-      .append('Authorization', 'Bearer ' + '');
     const url = this.baseOpportUrl + this.addCenter;
-    const httpHeaders = header;
-    const options = {
-      headers: httpHeaders
-    };
-    return this.http.post<any>(url, value,  options);
+    return this.http.post<any>(url, value);
+  }
+
+  editCenterData(centerName: any, centerId: any) {
+    const url = this.baseOpportUrl + this.editCenter + '/' + centerId;
+    return this.http.put<any>(url, centerName);
   }
 
   getPinCodeDetails(input: any) {

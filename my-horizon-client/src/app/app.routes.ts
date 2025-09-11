@@ -27,7 +27,7 @@ export const routes: Routes = [
         component: Centers
       },
       {
-        path: 'master-data-management/centers/add-center',
+        path: 'master-data-management/centers/manage-center',
         component: AddCenter
       },
       {

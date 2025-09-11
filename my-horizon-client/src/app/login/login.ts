@@ -49,14 +49,12 @@ export class Login {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      console.log('Login successful', this.loginForm.value);
       localStorage.setItem('access_token', 'dynamic_token');
       localStorage.setItem('userName', 'Akash Mukherjee');
       this.router.navigate(['/dashboard']);
     } else {
       this.loginForm.get('email')?.markAsDirty();
       this.loginForm.get('password')?.markAsDirty();
-      console.log('Login unsuccessful');
     }
 
   }
