@@ -18,9 +18,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CenterDimService {
 
-    @PersistenceContext
-    private EntityManager entityManager;
-
     private final CenterDimRepository centerDimRepository;
     private final CenterDimMapper centerDimMapper;
 
@@ -33,7 +30,6 @@ public class CenterDimService {
 
     @Transactional
     public CenterDimResponse saveCenter(CenterDimRequest request) {
-        // Check if center already exists
         centerDimRepository.findByCenterNameAndZipCodeAndCityName(
                 request.getCenterName(), request.getZipCode(), request.getCityName()
         ).ifPresent(existing -> {
@@ -42,22 +38,15 @@ public class CenterDimService {
             );
         });
 
-        // Generate next center code
         String nextCode = generateNextCenterCode();
 
-        // Map DTO -> Entity
         CenterDimEntity entity = centerDimMapper.toEntity(request);
         entity.setCenterCode(nextCode);
         entity.setCreatedDate(LocalDateTime.now());
         entity.setUpdatedDate(LocalDateTime.now());
 
-        // Save
         CenterDimEntity saved = centerDimRepository.save(entity);
 
-        //Refresh to get DB-generated values
-        entityManager.refresh(saved);
-
-        // Map Entity -> DTO
         return centerDimMapper.toResponse(saved);
     }
 
@@ -73,5 +62,25 @@ public class CenterDimService {
                     }
                 })
                 .orElse("C01");
+    }
+
+    @Transactional
+    public CenterDimResponse updateCenterName(Integer centerId, String newCenterName) {
+        CenterDimEntity entity = centerDimRepository.findById(centerId)
+                .orElseThrow(() -> new IllegalArgumentException("Center not found with ID: " + centerId));
+
+        entity.setCenterName(newCenterName);
+        entity.setUpdatedDate(LocalDateTime.now());
+
+        CenterDimEntity updated = centerDimRepository.save(entity);
+
+        return centerDimMapper.toResponse(updated);
+    }
+
+    public CenterDimResponse getCenterById(Integer centerId) {
+        CenterDimEntity entity = centerDimRepository.findById(centerId)
+                .orElseThrow(() -> new IllegalArgumentException("Center not found with ID: " + centerId));
+
+        return centerDimMapper.toResponse(entity);
     }
 }

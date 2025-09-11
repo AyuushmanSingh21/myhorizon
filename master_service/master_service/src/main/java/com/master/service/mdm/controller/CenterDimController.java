@@ -1,6 +1,7 @@
 package com.master.service.mdm.controller;
 
 import com.master.service.mdm.model.request.CenterDimRequest;
+import com.master.service.mdm.model.request.UpdateCenterNameRequest;
 import com.master.service.mdm.model.response.CenterDimResponse;
 import com.master.service.mdm.service.CenterDimService;
 import jakarta.validation.Valid;
@@ -28,5 +29,19 @@ public class CenterDimController {
         CenterDimResponse response = centerDimService.saveCenter(request);
         return ResponseEntity.created(URI.create("/api/mdm/center/" + response.getCenterId()))
                 .body(response);
+    }
+
+    @PutMapping("/center/{id}")
+    public ResponseEntity<CenterDimResponse> updateCenterName(
+            @PathVariable("id") Integer centerId,
+            @Valid @RequestBody UpdateCenterNameRequest request
+    ) {
+        CenterDimResponse response = centerDimService.updateCenterName(centerId, request.getCenterName());        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/center/{id}")
+    public ResponseEntity<CenterDimResponse> getCenterById(@PathVariable("id") Integer centerId) {
+        CenterDimResponse response = centerDimService.getCenterById(centerId);
+        return ResponseEntity.ok(response);
     }
 }
