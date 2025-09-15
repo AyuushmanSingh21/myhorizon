@@ -10,7 +10,7 @@
     </parent>
 
     <groupId>com</groupId>
-    <artifactId>master_service</artifactId>
+    <artifactId>service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>master-service</name>
     <description>Unified Gateway + Auth</description>
@@ -111,6 +111,11 @@
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.8.13</version>
         </dependency>
     </dependencies>
 

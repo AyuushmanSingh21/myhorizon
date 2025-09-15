@@ -56,12 +56,12 @@ public class CenterDimService {
                     String lastCode = last.getCenterCode();
                     try {
                         int number = Integer.parseInt(lastCode.substring(1));
-                        return String.format("C%02d", number + 1);
+                        return String.format("C%04d", number + 1);
                     } catch (NumberFormatException ex) {
-                        return "C01";
+                        return "C0001";
                     }
                 })
-                .orElse("C01");
+                .orElse("C0001");
     }
 
     @Transactional
