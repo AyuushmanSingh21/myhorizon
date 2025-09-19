@@ -1,7 +1,7 @@
 package com.master.service.auth.service;
 
-import com.master.service.auth.DTO.TokenRequest;
-import com.master.service.auth.DTO.TokenResponse;
+import com.master.service.auth.dto.TokenRequest;
+import com.master.service.auth.dto.TokenResponse;
 import com.master.service.auth.exception.OAuth2Exception;
 import com.master.service.auth.config.OAuthClientProperties;
 import com.master.service.auth.config.JwtTokenProperties;

@@ -1,7 +1,7 @@
 package com.master.service.auth.controller;
 
-import com.master.service.auth.DTO.TokenRequest;
-import com.master.service.auth.DTO.TokenResponse;
+import com.master.service.auth.dto.TokenRequest;
+import com.master.service.auth.dto.TokenResponse;
 import com.master.service.auth.exception.OAuth2Exception;
 import com.master.service.auth.service.AuthService;
 import jakarta.validation.Valid;
@@ -21,7 +21,7 @@ public class AuthController {
     }
 
     @PostMapping(value = "/token", consumes = "application/json")
-    public ResponseEntity<?> getToken(@Valid @RequestBody TokenRequest request) {
+    public ResponseEntity<Object> getToken(@Valid @RequestBody TokenRequest request) {
         try {
             TokenResponse tokenResponse = authService.authenticateAndGenerateToken(request);
             return ResponseEntity.ok(tokenResponse);
@@ -43,7 +43,7 @@ public class AuthController {
     }
 
     @PostMapping(value = "/token", consumes = "application/x-www-form-urlencoded")
-    public ResponseEntity<?> getTokenFromForm(TokenRequest request) {
+    public ResponseEntity<Object> getTokenFromForm(TokenRequest request) {
         return getToken(request);
     }
 }

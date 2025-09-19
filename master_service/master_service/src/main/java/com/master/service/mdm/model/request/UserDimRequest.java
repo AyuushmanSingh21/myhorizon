@@ -43,7 +43,7 @@ public class UserDimRequest {
     private String password;
 
     @Pattern(
-            regexp = "^[0-9]{10}$",
+            regexp = "^\\d{10}$",
             message = "Phone number must be 10 digits"
     )
     private String phoneNumber;

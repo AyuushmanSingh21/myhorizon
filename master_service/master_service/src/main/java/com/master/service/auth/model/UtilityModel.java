@@ -48,14 +48,4 @@ public abstract class UtilityModel{
 	@Column(name = "updated_date", nullable = true)
 	@LastModifiedDate
 	private ZonedDateTime updatedDt;
-	
-//	@ManyToOne(fetch = FetchType.LAZY)
-//	@JoinColumn(name = "created_by")
-//	@Column(name = "created_by", nullable = false, length = 11)
-//	private Integer userCreatedBy;
-//
-//	@ManyToOne(fetch = FetchType.LAZY)
-//	@JoinColumn(name = "updated_by")
-//	@Column(name = "updated_by", nullable = false, length = 11)
-//	private Integer userUpdatedBy;
 }

@@ -5,8 +5,6 @@ import com.master.service.mdm.model.entity.CenterDimEntity;
 import com.master.service.mdm.model.request.CenterDimRequest;
 import com.master.service.mdm.model.response.CenterDimResponse;
 import com.master.service.mdm.repository.CenterDimRepository;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

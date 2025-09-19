@@ -1,4 +1,4 @@
-package com.master.service.auth.DTO;
+package com.master.service.auth.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
