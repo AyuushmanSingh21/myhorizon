@@ -1,0 +1,56 @@
+.add-heading {
+  padding-left: 23px;
+  text-align: center;
+}
+
+.center-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.center-container {
+  justify-content: center;
+}
+
+.half-width {
+  flex: 0 1 48%;
+  min-width: 200px;
+}
+
+/* Remove spinner arrows in Chrome, Safari, Edge */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  /* Non-standard but widely supported */
+  margin: 0;
+}
+
+.spinner-container {
+  text-align: -webkit-center;
+}
+
+.snackbar-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.snackbar-error {
+  background-color: #f44336;
+  color: white;
+}
+
+@media screen and (max-width: 496px) {
+  .half-width {
+    flex: 1 1 48%;
+    min-width: 200px;
+  }
+}

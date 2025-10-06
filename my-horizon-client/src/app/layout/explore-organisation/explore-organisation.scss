@@ -1,0 +1,64 @@
+.center-list-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0px 15px;
+}
+
+.center-table th,
+.center-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.flex-header {
+  position: relative;
+  text-align: center;
+  margin: 1rem 0rem;
+}
+
+.flex-header h1 {
+  margin: 0;
+}
+
+.hover-icon {
+  color: gray;
+  transition: color 0.3s ease;
+}
+
+.hover-icon:hover {
+  cursor: pointer;
+  color: blue;
+}
+
+::ng-deep .mat-header-row {
+  background-color: black;
+}
+
+::ng-deep .mat-header-cell {
+  color: white;
+}
+
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.custom-table th {
+  background: #212529;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 12px;
+}
+
+.custom-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}

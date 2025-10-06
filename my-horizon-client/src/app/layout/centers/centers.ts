@@ -10,6 +10,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BreadcrumbService } from '../../services/breadcrumb-service';
 import { CommonModule } from '@angular/common';
 import { SharedService } from '../../services/shared-service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-centers',
   imports: [
@@ -19,7 +20,8 @@ import { SharedService } from '../../services/shared-service';
     MatButtonModule,
     MatIconModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatSnackBarModule
   ],
   templateUrl: './centers.html',
   styleUrl: './centers.scss'
@@ -41,7 +43,7 @@ export class Centers implements OnInit, AfterViewInit {
     private cdRef: ChangeDetectorRef,
     private centerService: CenterService,
     private breadcrumbService: BreadcrumbService,
-    private sharedService: SharedService
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit() {
@@ -51,26 +53,37 @@ export class Centers implements OnInit, AfterViewInit {
 
   getAllCenters() {
     this.isLoading = true;
-    this.centerService.getCenters().subscribe((response: any) => {
-      this.isLoading = false;
-      this.centerData = response;
-      this.dataSource.data = this.centerData;
-      this.cdRef.detectChanges();
+    this.centerService.getCenters().subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        this.centerData = response;
+        this.dataSource.data = this.centerData;
+        setTimeout(() => this.dataSource.paginator = this.paginator, 0);
+        this.cdRef.detectChanges();
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.cdRef.detectChanges();
+        this.snackBar.open('Something went wrong!', 'Close', {
+          duration: 5000,
+          panelClass: ['snackbar-error']
+        });
+      }
     });
   }
 
   ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
+    // this.dataSource = new MatTableDataSource<any>(this.centerData);
+    // this.dataSource.paginator = this.paginator;
   }
 
-  navigateToAddCenter(type: string, editData?: any) {
+  navigateToAddCenter(type: string, centerId?: any) {
     if (type === 'edit') {
-      this.sharedService.centerEditData(editData);
+      this.router.navigate(['/master-data-management/centers/manage-center', centerId]);
     }
-    else{
-      this.sharedService.centerEditData(undefined);
+    else {
+      this.router.navigate(['/master-data-management/centers/manage-center']);
     }
-    this.router.navigate(['/master-data-management/centers/manage-center']);
   }
 
 }

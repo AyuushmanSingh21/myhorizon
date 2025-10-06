@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Constants } from '../api/constant';
@@ -9,8 +9,9 @@ import { Constants } from '../api/constant';
 export class CenterService {
   baseOpportUrl = environment.serviceUrl;
   getAllCenters: string = Constants.GET_ALL_CENTERS;
-  addCenter: string = Constants.ADD_CENTERS;
-  editCenter: string = Constants.EDIT_CENTERS;
+  addCenter: string = Constants.ADD_CENTER;
+  editCenter: string = Constants.EDIT_CENTER;
+  getCenterById: string = Constants.GET_CENTER_BY_ID;
   postalCodeApi: string = Constants.POSTAL_CODE_API;
 
   constructor(private http: HttpClient){}
@@ -28,6 +29,11 @@ export class CenterService {
   editCenterData(centerName: any, centerId: any) {
     const url = this.baseOpportUrl + this.editCenter + '/' + centerId;
     return this.http.put<any>(url, centerName);
+  }
+
+  getCenterDataById(centerId: any){
+    const url = this.baseOpportUrl + this.getCenterById + '/' + centerId;
+    return this.http.get<any>(url);
   }
 
   getPinCodeDetails(input: any) {

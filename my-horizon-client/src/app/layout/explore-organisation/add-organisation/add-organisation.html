@@ -1,0 +1,24 @@
+<div class="add-heading">
+    <h2 *ngIf="!orgId">Add Organisation</h2>
+    <h2 *ngIf="orgId">Update Organisation</h2>
+</div>
+<form [formGroup]="orgForm" (ngSubmit)="onSubmit()" class="center-form">
+
+    <div *ngIf="!isLoading">
+        <div class="form-row">
+            <mat-form-field appearance="fill" class="half-width">
+                <mat-label>Organisation Name</mat-label>
+                <input matInput type="text" formControlName="organizationName" placeholder="Enter Organisation Name">
+                <mat-error *ngIf="orgForm.get('organizationName')?.invalid">Valid Organisation Name required</mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="form-row center-container">
+            <button *ngIf="!orgId" mat-raised-button matButton="filled" color="primary" type="submit">Add</button>
+            <button *ngIf="orgId" mat-raised-button matButton="filled" color="primary" type="submit">Update</button>
+            <button mat-raised-button matButton="tonal" (click)="navigateToCenter()" color="primary"
+                type="button">Cancel</button>
+        </div>
+    </div>
+
+</form>

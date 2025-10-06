@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CenterService } from '../../../services/center-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BreadcrumbService } from '../../../services/breadcrumb-service';
@@ -31,7 +31,6 @@ import { take } from 'rxjs';
   styleUrl: './add-center.scss'
 })
 export class AddCenter implements OnInit {
-
   centerForm: FormGroup | any;
   cities = [];
   isLoading: boolean = false;
@@ -40,6 +39,7 @@ export class AddCenter implements OnInit {
     { label: 'Explore Center', url: '/master-data-management/centers/' }
   ];
   editData: any;
+  centerId: any;
 
   constructor(
     private centerService: CenterService,
@@ -48,10 +48,12 @@ export class AddCenter implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private cdRef: ChangeDetectorRef,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit() {
+    this.centerId = this.route.snapshot.paramMap.get('id')
     this.buildAddCenterForm();
     this.getEditData();
     this.createBreadcrumb();
@@ -59,14 +61,14 @@ export class AddCenter implements OnInit {
   }
 
   createBreadcrumb() {
-    if (this.editData) {
-      this.centerForm.get('cityName')?.disable();
-      this.centerForm.get('zipCode')?.disable();
+    if (this.centerId) {
+      // this.centerForm.get('cityName')?.disable();
+      // this.centerForm.get('zipCode')?.disable();
       this.breadcrumbList.push({ label: 'Update Center', url: '/master-data-management/centers/manage-center' });
     }
     else {
-      this.centerForm.get('cityName')?.enable();
-      this.centerForm.get('zipCode')?.enable();
+      // this.centerForm.get('cityName')?.enable();
+      // this.centerForm.get('zipCode')?.enable();
       this.breadcrumbList.push({ label: 'Add Center', url: '/master-data-management/centers/manage-center' });
     }
   }
@@ -80,7 +82,12 @@ export class AddCenter implements OnInit {
           Validators.pattern(/^\d{6}$/)
         ]
       ],
-      centerName: ['', Validators.required],
+      centerName: ['',
+        [
+          Validators.required,
+          Validators.pattern(/^[a-zA-Z0-9\-/&(), ]+$/)
+        ]
+      ],
       cityName: ['', Validators.required],
       stateName: [{ value: '', disabled: true }],
       countryName: [{ value: '', disabled: true }]
@@ -88,30 +95,12 @@ export class AddCenter implements OnInit {
   }
 
   getEditData() {
-    this.sharedService.editCenterData.pipe(take(1)).subscribe(data => {
-      if (data) {
-        this.editData = data;
-        console.log(this.editData)
-        this.centerForm.patchValue({
-          zipCode: data.zipCode,
-          centerName: data.centerName,
-          cityName: data.cityName,
-          stateName: data.stateName,
-          countryName: data.countryName
-        });
-
-        this.pinCodeApiCall(data.zipCode)
-      }
-    });
-
-  }
-
-  onSubmit() {
-    console.log(this.centerForm.value)
-    if (this.centerForm.valid && !this.editData) {
-      this.centerService.addCenterData(this.centerForm.getRawValue()).subscribe({
+    if(this.centerId){
+      this.centerService.getCenterDataById(this.centerId).subscribe({
         next: (response) => {
-          this.snackBar.open('Center added successfully!', 'Close', {
+          this.editData = response;
+          this.pinCodeApiCall(response.zipCode)
+          this.snackBar.open('Center fetched successfully!', 'Close', {
             duration: 5000,
             panelClass: ['snackbar-success']
           });
@@ -124,24 +113,47 @@ export class AddCenter implements OnInit {
         }
       });
     }
-    else {
-      const centerNameObj = {
-        "centerName": this.centerForm.getRawValue().centerName
+  }
+
+  onSubmit() {
+    if (this.centerForm.valid) {
+      if (!this.centerId) {
+        this.centerService.addCenterData(this.centerForm.getRawValue()).subscribe({
+          next: (response) => {
+            this.navigateToCenter();
+            this.snackBar.open('Center added successfully!', 'Close', {
+              duration: 5000,
+              panelClass: ['snackbar-success']
+            });
+          },
+          error: (err) => {
+            this.snackBar.open(err.error.message, 'Close', {
+              duration: 5000,
+              panelClass: ['snackbar-error']
+            });
+          }
+        });
       }
-      this.centerService.editCenterData(centerNameObj, this.editData.centerId).subscribe({
-        next: (response) => {
-          this.snackBar.open('Center added successfully!', 'Close', {
-            duration: 5000,
-            panelClass: ['snackbar-success']
-          });
-        },
-        error: (err) => {
-          this.snackBar.open('Something went wrong!', 'Close', {
-            duration: 5000,
-            panelClass: ['snackbar-error']
-          });
+      else {
+        const centerNameObj = {
+          "centerName": this.centerForm.getRawValue().centerName
         }
-      });
+        this.centerService.editCenterData(centerNameObj, this.editData.centerId).subscribe({
+          next: (response) => {
+            this.navigateToCenter();
+            this.snackBar.open('Center added successfully!', 'Close', {
+              duration: 5000,
+              panelClass: ['snackbar-success']
+            });
+          },
+          error: (err) => {
+            this.snackBar.open(err.error.message, 'Close', {
+              duration: 5000,
+              panelClass: ['snackbar-error']
+            });
+          }
+        });
+      }
     }
   }
 
@@ -156,18 +168,35 @@ export class AddCenter implements OnInit {
     }
   }
 
-  pinCodeApiCall(input: any) {
-    this.isLoading = true;
-    this.centerService.getPinCodeDetails(input).subscribe((response: any) => {
+  pinCodeApiCall(data: any, centerData?: any) {
+    this.centerService.getPinCodeDetails(data).subscribe((response: any) => {
       this.isLoading = false;
       let pincodeResponse = response[0]
       this.cdRef.detectChanges();
       if (pincodeResponse.Status === 'Success') {
         this.cities = pincodeResponse.PostOffice.map((office: any) => office.Name);
-        this.centerForm.patchValue({
-          stateName: pincodeResponse.PostOffice[0].State,
-          countryName: pincodeResponse.PostOffice[0].Country
-        });
+        console.log(pincodeResponse)
+        if(!this.centerId){
+          this.centerForm.patchValue({
+            // centerName: data.centerName,
+            // cityName: data.cityName,
+            stateName: pincodeResponse.PostOffice[0].State,
+            countryName: pincodeResponse.PostOffice[0].Country
+            });
+
+        }
+        if(this.centerId){
+          console.log(this.editData)
+          this.centerForm.patchValue({
+            zipCode: this.editData.zipCode,
+          centerName: this.editData.centerName,
+          cityName: this.editData.cityName,
+          stateName: this.editData.stateName,
+          countryName: this.editData.countryName
+          });
+          this.centerForm.get('cityName')?.disable();
+          this.centerForm.get('zipCode')?.disable();
+        }
       }
     })
   }

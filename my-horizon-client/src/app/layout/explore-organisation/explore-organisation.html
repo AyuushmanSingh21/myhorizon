@@ -1,0 +1,39 @@
+<div class="flex-header">
+  <h1 class="h3 mb-0">Explore Organisation</h1>
+</div>
+    <div class="spinner-container" *ngIf="isLoading">
+        <mat-progress-spinner mode="indeterminate" diameter="40" color="primary"></mat-progress-spinner>
+    </div>
+<mat-card *ngIf="!isLoading">
+  <div class="center-list-header-container">
+    <h2 class="center-list-heading">Organisation List</h2>
+    <a matButton (click)="navigateToAddCenter('add')">Add Organisation</a>
+  </div>
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource" class="custom-table center-table">
+
+      <ng-container matColumnDef="organizationId">
+        <th mat-header-cell *matHeaderCellDef> Organisation Id </th>
+        <td mat-cell *matCellDef="let element"> {{element.organizationId}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="organizationName">
+        <th mat-header-cell *matHeaderCellDef> Organisation Name </th>
+        <td mat-cell *matCellDef="let element"> {{element.organizationName}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> ACTIONS </th>
+        <td mat-cell *matCellDef="let element">
+          <mat-icon (click)="navigateToAddCenter('edit', element)" class="hover-icon">edit</mat-icon>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of periodic elements">
+  </mat-paginator>
+
+</mat-card>

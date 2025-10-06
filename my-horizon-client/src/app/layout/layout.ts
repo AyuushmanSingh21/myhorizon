@@ -61,6 +61,7 @@ export class Layout implements OnInit {
 
   logout() {
     localStorage.removeItem('access_token');
+    localStorage.removeItem('userName');
     this.router.navigate(['/login']);
   }
 

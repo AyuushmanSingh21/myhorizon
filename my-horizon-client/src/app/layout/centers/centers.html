@@ -40,7 +40,7 @@
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef> ACTIONS </th>
         <td mat-cell *matCellDef="let element">
-          <mat-icon (click)="navigateToAddCenter('edit', element)" class="hover-icon">edit</mat-icon>
+          <mat-icon (click)="navigateToAddCenter('edit', element.centerId)" class="hover-icon">edit</mat-icon>
         </td>
       </ng-container>
 
@@ -48,7 +48,7 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
   </div>
-  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of periodic elements">
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" [pageSize]="5" [length]="centerData.length" showFirstLastButtons aria-label="Select page of centers">
   </mat-paginator>
 
 </mat-card>

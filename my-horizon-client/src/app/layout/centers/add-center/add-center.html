@@ -1,6 +1,6 @@
 <div class="add-heading">
-    <h2 *ngIf="!editData">Add Center</h2>
-    <h2 *ngIf="editData">Update Center</h2>
+    <h2 *ngIf="!centerId">Add Center</h2>
+    <h2 *ngIf="centerId">Update Center</h2>
 </div>
 <form [formGroup]="centerForm" (ngSubmit)="onSubmit()" class="center-form">
 
