@@ -46,8 +46,8 @@
         </div>
         
         <div class="form-row center-container">
-            <button *ngIf="!editData" mat-raised-button matButton="filled" color="primary" type="submit">Add</button>
-            <button *ngIf="editData" mat-raised-button matButton="filled" color="primary" type="submit">Update</button>
+            <button *ngIf="!centerId" mat-raised-button matButton="filled" color="primary" type="submit">Add</button>
+            <button *ngIf="centerId" mat-raised-button matButton="filled" color="primary" type="submit">Update</button>
             <button mat-raised-button matButton="tonal" (click)="navigateToCenter()" color="primary"
             type="button">Cancel</button>
         </div>
