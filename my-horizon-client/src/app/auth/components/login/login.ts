@@ -6,9 +6,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
-import { LoginService } from '../../../services/login-service';
+import { LoginService } from '../../../core/services/login-service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { SharedService } from '../../../services/shared-service';
+import { SharedService } from '../../../core/services/shared-service';
 
 @Component({
   selector: 'app-login',

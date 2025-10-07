@@ -7,11 +7,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CenterService } from '../../../services/center-service';
+import { CenterService } from '../../../core/services/center-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { BreadcrumbService } from '../../../services/breadcrumb-service';
+import { BreadcrumbService } from '../../../core/services/breadcrumb-service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { SharedService } from '../../../services/shared-service';
+import { SharedService } from '../../../core/services/shared-service';
 import { take } from 'rxjs';
 
 @Component({

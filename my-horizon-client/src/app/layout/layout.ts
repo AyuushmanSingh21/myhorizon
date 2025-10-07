@@ -6,8 +6,8 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
-import { Breadcrumb } from './breadcrumb/breadcrumb';
-import { BreadcrumbService } from '../services/breadcrumb-service';
+import { Breadcrumb } from '../shared/components/breadcrumb/breadcrumb';
+import { BreadcrumbService } from '../core/services/breadcrumb-service';
 
 @Component({
   selector: 'app-layout',

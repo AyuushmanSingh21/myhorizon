@@ -5,11 +5,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CenterService } from '../../services/center-service';
+import { CenterService } from '../../core/services/center-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { BreadcrumbService } from '../../services/breadcrumb-service';
+import { BreadcrumbService } from '../../core/services/breadcrumb-service';
 import { CommonModule } from '@angular/common';
-import { SharedService } from '../../services/shared-service';
+import { SharedService } from '../../core/services/shared-service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-centers',

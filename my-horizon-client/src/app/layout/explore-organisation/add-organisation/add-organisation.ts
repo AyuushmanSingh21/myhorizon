@@ -3,9 +3,9 @@ import { FormGroup, FormBuilder, Validators, ReactiveFormsModule, FormsModule } 
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs';
-import { BreadcrumbService } from '../../../services/breadcrumb-service';
-import { CenterService } from '../../../services/center-service';
-import { SharedService } from '../../../services/shared-service';
+import { BreadcrumbService } from '../../../core/services/breadcrumb-service';
+import { CenterService } from '../../../core/services/center-service';
+import { SharedService } from '../../../core/services/shared-service';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -13,7 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
-import { OrganisationService } from '../../../services/organisation-service';
+import { OrganisationService } from '../../../core/services/organisation-service';
 
 @Component({
   selector: 'app-add-organisation',

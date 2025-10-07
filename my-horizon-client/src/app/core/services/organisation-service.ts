@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { environment } from '../../environments/environment';
-import { Constants } from '../api/constant';
+import { environment } from '../../../environments/environment';
+import { Constants } from '../../api/constant';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({

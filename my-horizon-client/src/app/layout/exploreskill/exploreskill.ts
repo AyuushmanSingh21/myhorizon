@@ -5,9 +5,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { SkillService } from '../../services/skill-service';
+import { SkillService } from '../../core/services/skill-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { BreadcrumbService } from '../../services/breadcrumb-service';
+import { BreadcrumbService } from '../../core/services/breadcrumb-service';
 import { CommonModule } from '@angular/common';
 
 

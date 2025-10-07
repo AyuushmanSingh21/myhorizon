@@ -7,8 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { LoginService } from '../../../services/login-service';
-import { SharedService } from '../../../services/shared-service';
+import { LoginService } from '../../../core/services/login-service';
+import { SharedService } from '../../../core/services/shared-service';
 
 @Component({
   selector: 'app-reset-password',
