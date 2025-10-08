@@ -32,7 +32,7 @@ export class Centers implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['centerName', 'cityName', 'stateName', 'countryName', 'zipCode', 'actions'];
   centerData: any;
   dataSource = new MatTableDataSource<any>;
-  isLoading: boolean = false;
+  isLoading = false;
   breadcrumbList: any[] = [
     { label: 'Master Data Management', url: '/master-data-management/centers/' },
     { label: 'Explore Center', url: '/master-data-management/centers/' }

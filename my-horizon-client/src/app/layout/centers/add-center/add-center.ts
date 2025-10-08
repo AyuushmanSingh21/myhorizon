@@ -33,7 +33,7 @@ import { take } from 'rxjs';
 export class AddCenter implements OnInit {
   centerForm: FormGroup | any;
   cities = [];
-  isLoading: boolean = false;
+  isLoading = false;
   breadcrumbList: any[] = [
     { label: 'Master Data Management', url: '/master-data-management/centers/' },
     { label: 'Explore Center', url: '/master-data-management/centers/' }
@@ -171,7 +171,7 @@ export class AddCenter implements OnInit {
   pinCodeApiCall(data: any, centerData?: any) {
     this.centerService.getPinCodeDetails(data).subscribe((response: any) => {
       this.isLoading = false;
-      let pincodeResponse = response[0]
+      const pincodeResponse = response[0]
       this.cdRef.detectChanges();
       if (pincodeResponse.Status === 'Success') {
         this.cities = pincodeResponse.PostOffice.map((office: any) => office.Name);

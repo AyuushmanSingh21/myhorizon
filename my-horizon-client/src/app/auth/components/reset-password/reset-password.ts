@@ -30,7 +30,7 @@ export class ResetPassword {
   passwordForm: FormGroup;
   showPassword = false;
   showReenterPassword = false;
-  passwordMismatch: boolean = false;
+  passwordMismatch = false;
 
   constructor(
     private fb: FormBuilder,

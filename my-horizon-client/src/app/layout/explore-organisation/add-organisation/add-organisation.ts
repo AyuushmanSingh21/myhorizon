@@ -35,7 +35,7 @@ import { OrganisationService } from '../../../core/services/organisation-service
 export class AddOrganisation implements OnInit {
   orgForm: FormGroup | any;
   cities = [];
-  isLoading: boolean = false;
+  isLoading = false;
   breadcrumbList: any[] = [
     { label: 'Master Data Management', url: '/master-data-management/organisation/' },
     { label: 'Explore Organisation', url: '/master-data-management/organisation/' }

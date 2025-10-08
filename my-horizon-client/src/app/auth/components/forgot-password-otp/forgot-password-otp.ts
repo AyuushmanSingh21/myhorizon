@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -24,7 +24,7 @@ import { SharedService } from '../../../core/services/shared-service';
   templateUrl: './forgot-password-otp.html',
   styleUrl: './forgot-password-otp.scss'
 })
-export class ForgotPasswordOtp {
+export class ForgotPasswordOtp implements OnInit {
 encryptedData: { cipher: string; iv: string } | null = null;
   decryptedPassword = '';
   otpForm: FormGroup | any;

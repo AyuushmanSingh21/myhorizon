@@ -65,7 +65,7 @@ export class Login {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      let data = {
+      const data = {
         "grant_type": "password",
         "client_id": "app-client",
         "client_secret": "app-secret",

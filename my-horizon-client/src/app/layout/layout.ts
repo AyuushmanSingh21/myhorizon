@@ -31,7 +31,7 @@ export class Layout implements OnInit {
   breadcrumbs: any[] = [];
   screenWidth: any;
   screenHeight: any;
-  screenName: string = 'laptop';
+  screenName = 'laptop';
 
   constructor(
     private router: Router,

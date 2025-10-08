@@ -35,7 +35,7 @@ export class Exploreskill implements OnInit, AfterViewInit {
 
   displayedColumns: string[] = ['sno', 'skill_code', 'skill_type', 'skill_name', 'actions'];
   dataSource = new MatTableDataSource<any>([]);
-  isLoading: boolean = false;
+  isLoading = false;
 
   constructor(private cdRef: ChangeDetectorRef,
     private skillService: SkillService,

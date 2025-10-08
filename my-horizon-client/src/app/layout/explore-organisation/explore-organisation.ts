@@ -33,7 +33,7 @@ export class ExploreOrganisation implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['organizationId', 'organizationName', 'actions'];
   centerData: any;
   dataSource = new MatTableDataSource<any>;
-  isLoading: boolean = false;
+  isLoading = false;
   breadcrumbList: any[] = [
     { label: 'Master Data Management', url: '/master-data-management/organisation/' },
     { label: 'Explore Organisation', url: '/master-data-management/organisation/' }
