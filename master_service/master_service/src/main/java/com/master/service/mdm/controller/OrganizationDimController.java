@@ -3,6 +3,7 @@ package com.master.service.mdm.controller;
 import com.master.service.mdm.model.request.OrganizationDimRequest;
 import com.master.service.mdm.model.response.OrganizationDimResponse;
 import com.master.service.mdm.service.OrganizationDimService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +29,7 @@ public class OrganizationDimController {
     }
 
     @PostMapping("/organization")
-    public ResponseEntity<OrganizationDimResponse> saveOrganization(@RequestBody OrganizationDimRequest request) {
+    public ResponseEntity<OrganizationDimResponse> saveOrganization(@Valid @RequestBody OrganizationDimRequest request) {
         OrganizationDimResponse saved = organizationDimService.saveOrganization(request);
         return ResponseEntity.created(URI.create("/api/mdm/organization/" + saved.getOrganizationId()))
                 .body(saved);
@@ -37,7 +38,7 @@ public class OrganizationDimController {
     @PutMapping("/organization/{id}")
     public ResponseEntity<OrganizationDimResponse> updateOrganization(
             @PathVariable Integer id,
-            @RequestBody OrganizationDimRequest request) {
+            @Valid @RequestBody OrganizationDimRequest request) {
         return ResponseEntity.ok(organizationDimService.updateOrganization(id, request));
     }
 }
