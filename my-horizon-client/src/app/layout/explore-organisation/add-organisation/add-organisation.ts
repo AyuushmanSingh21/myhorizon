@@ -1,11 +1,8 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
-import { take } from 'rxjs';
 import { BreadcrumbService } from '../../../core/services/breadcrumb-service';
-import { CenterService } from '../../../core/services/center-service';
-import { SharedService } from '../../../core/services/shared-service';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -33,29 +30,26 @@ import { OrganisationService } from '../../../core/services/organisation-service
   styleUrl: './add-organisation.scss'
 })
 export class AddOrganisation implements OnInit {
-  orgForm: FormGroup | any;
+  private breadcrumbService = inject(BreadcrumbService);
+  private organisationService = inject(OrganisationService);
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  orgForm!: FormGroup;
   cities = [];
-  isLoading = false;
-  breadcrumbList: any[] = [
+  breadcrumbList = [
     { label: 'Master Data Management', url: '/master-data-management/organisation/' },
     { label: 'Explore Organisation', url: '/master-data-management/organisation/' }
   ];
-  editData: any;
-  orgId: any;
+  orgId: string | null;
 
-  constructor(
-    private breadcrumbService: BreadcrumbService,
-    private sharedService: SharedService,
-    private organisationService: OrganisationService,
-    private fb: FormBuilder,
-    private router: Router,
-    private cdRef: ChangeDetectorRef,
-    private snackBar: MatSnackBar,
-    private route: ActivatedRoute
-  ) { }
+  constructor() {
+    this.orgId = this.route.snapshot.paramMap.get('id');
+  }
+
 
   ngOnInit() {
-    this.orgId = this.route.snapshot.paramMap.get('id')
     this.buildAddOrgForm();
     this.getEditData();
     this.createBreadcrumb();
@@ -86,16 +80,8 @@ export class AddOrganisation implements OnInit {
             organizationId: response.organizationId,
             organizationName: response.organizationName,
           });
-          this.snackBar.open('Organisation fetched successfully!', 'Close', {
-            duration: 5000,
-            panelClass: ['snackbar-success']
-          });
         },
         error: (err) => {
-          this.snackBar.open(err.error.message, 'Close', {
-            duration: 5000,
-            panelClass: ['snackbar-error']
-          });
         }
       });
     }
@@ -107,17 +93,8 @@ export class AddOrganisation implements OnInit {
         this.organisationService.addOrganisationData(this.orgForm.getRawValue()).subscribe({
           next: (response) => {
             this.navigateToCenter();
-            this.snackBar.open('Organisation added successfully!', 'Close', {
-              duration: 5000,
-              panelClass: ['snackbar-success']
-            });
           },
           error: (err) => {
-            console.log(err)
-            this.snackBar.open(err.error.message, 'Close', {
-              duration: 5000,
-              panelClass: ['snackbar-error']
-            });
           }
         });
       }
@@ -128,16 +105,8 @@ export class AddOrganisation implements OnInit {
         this.organisationService.editOrganisationData(organisationNameObj, this.orgId).subscribe({
           next: (response) => {
             this.navigateToCenter();
-            this.snackBar.open('Organisation added successfully!', 'Close', {
-              duration: 5000,
-              panelClass: ['snackbar-success']
-            });
           },
           error: (err) => {
-            this.snackBar.open(err.error.message, 'Close', {
-              duration: 5000,
-              panelClass: ['snackbar-error']
-            });
           }
         });
       }

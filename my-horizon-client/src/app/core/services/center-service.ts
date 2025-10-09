@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { Constants } from '../../api/constant';
 
@@ -7,14 +7,14 @@ import { Constants } from '../../api/constant';
   providedIn: 'root'
 })
 export class CenterService {
+  private http = inject(HttpClient);
+
   baseOpportUrl = environment.serviceUrl;
   getAllCenters: string = Constants.GET_ALL_CENTERS;
   addCenter: string = Constants.ADD_CENTER;
   editCenter: string = Constants.EDIT_CENTER;
   getCenterById: string = Constants.GET_CENTER_BY_ID;
   postalCodeApi: string = Constants.POSTAL_CODE_API;
-
-  constructor(private http: HttpClient){}
 
   getCenters() {
     const url = this.baseOpportUrl + this.getAllCenters;

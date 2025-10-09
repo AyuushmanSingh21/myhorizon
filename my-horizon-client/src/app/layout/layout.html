@@ -6,10 +6,8 @@
   </div>
 
   <nav class="header-right">
-    <!-- <a class="header-link" routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a> -->
-    <!-- <a class="header-link" routerLink="/profile" routerLinkActive="active-link">Profile</a>-->
     <a *ngIf="screenName !== 'tablet' && screenName !== 'mobile'" class="header-link">{{userName}}</a> 
-    <a class="header-link" (click)="logout()">
+    <a class="header-link" tabindex="0" (click)="logout()" (keydown)="logout()">
       <ng-container *ngIf="screenName === 'tablet' || screenName === 'laptop'">Logout</ng-container>
       <mat-icon *ngIf="screenName === 'mobile'">exit_to_app</mat-icon></a>
   </nav>
@@ -40,7 +38,7 @@
 
     <mat-sidenav-content>
       <div class="content">
-        <app-breadcrumb *ngIf="breadcrumbs?.length"  [breadcrumbs]="breadcrumbs"></app-breadcrumb>
+        <app-breadcrumb *ngIf="breadcrumbs?.length" [breadcrumbs]="breadcrumbs"></app-breadcrumb>
         <router-outlet></router-outlet>
       </div>
     </mat-sidenav-content>

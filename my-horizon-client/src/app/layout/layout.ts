@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, HostListener, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, inject, OnInit } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
@@ -26,22 +26,19 @@ import { BreadcrumbService } from '../core/services/breadcrumb-service';
   styleUrl: './layout.scss'
 })
 export class Layout implements OnInit {
-  userName: any;
+  private router = inject(Router);
+  private breadcrumbService = inject(BreadcrumbService);
+  private cdRef = inject(ChangeDetectorRef);
+  
+  userName: string | null = localStorage.getItem('userName');
   isExpanded = false;
-  breadcrumbs: any[] = [];
-  screenWidth: any;
-  screenHeight: any;
+  breadcrumbs: Breadcrumb[] = [];
+  screenWidth: number | null = null;
+  screenHeight: number | null = null;
   screenName = 'laptop';
 
-  constructor(
-    private router: Router,
-    private breadcrumbService: BreadcrumbService,
-    private cdRef: ChangeDetectorRef
-  ) { }
-
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event): void {
+  @HostListener('window:resize')
+  onResize(): void {
     this.updateScreenSize();
   }
 
@@ -78,7 +75,6 @@ export class Layout implements OnInit {
       this.breadcrumbs = bc;
       this.cdRef.detectChanges();
     });
-
     this.userName = localStorage.getItem('userName');
     this.updateScreenSize();
   }

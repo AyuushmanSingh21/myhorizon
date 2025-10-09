@@ -1,4 +1,10 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,8 +15,7 @@ import { CenterService } from '../../core/services/center-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BreadcrumbService } from '../../core/services/breadcrumb-service';
 import { CommonModule } from '@angular/common';
-import { SharedService } from '../../core/services/shared-service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-centers',
   imports: [
@@ -21,30 +26,33 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
     MatIconModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
-    MatSnackBarModule
+    MatSnackBarModule,
   ],
   templateUrl: './centers.html',
-  styleUrl: './centers.scss'
+  styleUrl: './centers.scss',
 })
-
-export class Centers implements OnInit, AfterViewInit {
+export class Centers implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  displayedColumns: string[] = ['centerName', 'cityName', 'stateName', 'countryName', 'zipCode', 'actions'];
-  centerData: any;
-  dataSource = new MatTableDataSource<any>;
-  isLoading = false;
-  breadcrumbList: any[] = [
-    { label: 'Master Data Management', url: '/master-data-management/centers/' },
-    { label: 'Explore Center', url: '/master-data-management/centers/' }
-  ];
+  private router = inject(Router);
+  private cdRef = inject(ChangeDetectorRef);
+  private centerService = inject(CenterService);
+  private breadcrumbService = inject(BreadcrumbService);
 
-  constructor(
-    private router: Router,
-    private cdRef: ChangeDetectorRef,
-    private centerService: CenterService,
-    private breadcrumbService: BreadcrumbService,
-    private snackBar: MatSnackBar
-  ) { }
+  displayedColumns: string[] = [
+    'centerName',
+    'cityName',
+    'stateName',
+    'countryName',
+    'zipCode',
+    'actions',
+  ];
+  centerData = [];
+  dataSource = new MatTableDataSource();
+  isLoading = false;
+  breadcrumbList = [
+    { label: 'Master Data Management', url: '/master-data-management/centers/' },
+    { label: 'Explore Center', url: '/master-data-management/centers/' },
+  ];
 
   ngOnInit() {
     this.breadcrumbService.setBreadcrumbs(this.breadcrumbList);
@@ -52,38 +60,24 @@ export class Centers implements OnInit, AfterViewInit {
   }
 
   getAllCenters() {
-    this.isLoading = true;
     this.centerService.getCenters().subscribe({
       next: (response) => {
-        this.isLoading = false;
         this.centerData = response;
         this.dataSource.data = this.centerData;
-        setTimeout(() => this.dataSource.paginator = this.paginator, 0);
+        setTimeout(() => (this.dataSource.paginator = this.paginator), 0);
         this.cdRef.detectChanges();
       },
       error: (err) => {
-        this.isLoading = false;
         this.cdRef.detectChanges();
-        this.snackBar.open('Something went wrong!', 'Close', {
-          duration: 5000,
-          panelClass: ['snackbar-error']
-        });
-      }
+      },
     });
   }
 
-  ngAfterViewInit() {
-    // this.dataSource = new MatTableDataSource<any>(this.centerData);
-    // this.dataSource.paginator = this.paginator;
-  }
-
-  navigateToAddCenter(type: string, centerId?: any) {
+  navigateToAddCenter(type: string, centerId?: string) {
     if (type === 'edit') {
       this.router.navigate(['/master-data-management/centers/manage-center', centerId]);
-    }
-    else {
+    } else {
       this.router.navigate(['/master-data-management/centers/manage-center']);
     }
   }
-
 }

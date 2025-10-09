@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { LoginService } from '../../../core/services/login-service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { SharedService } from '../../../core/services/shared-service';
 
 @Component({
@@ -24,19 +24,21 @@ import { SharedService } from '../../../core/services/shared-service';
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })
-export class Login {
+export class Login implements OnInit {
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private sharedService = inject(SharedService);
+  private loginService = inject(LoginService);
+  
   encryptedData: { cipher: string; iv: string } | null = null;
   decryptedPassword = '';
-  loginForm: FormGroup;
+  loginForm!: FormGroup;
   showPassword = false;
 
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private sharedService: SharedService,
-    private loginService: LoginService,
-    private snackBar: MatSnackBar
-  ) {
+  ngOnInit() {
+    this.initializeLoginForm();
+  }
+  initializeLoginForm() {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [
@@ -75,18 +77,10 @@ export class Login {
       this.loginService.getToken(data).subscribe({
         next: (response) => {
           this.storeEncryptedAccessToken(response.access_token)
-          this.snackBar.open('Login successful!', 'Close', {
-            duration: 5000,
-            panelClass: ['snackbar-success']
-          });
           localStorage.setItem('userName', 'Akash Mukherjee');
           this.router.navigate(['/dashboard']);
         },
         error: (err) => {
-          this.snackBar.open('Something went wrong!', 'Close', {
-            duration: 5000,
-            panelClass: ['snackbar-error']
-          });
         }
       });
     } else {

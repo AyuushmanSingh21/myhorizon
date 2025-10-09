@@ -1,11 +1,16 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { BreadcrumbService } from '../../core/services/breadcrumb-service';
-import { CenterService } from '../../core/services/center-service';
-import { SharedService } from '../../core/services/shared-service';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -23,29 +28,26 @@ import { OrganisationService } from '../../core/services/organisation-service';
     MatIconModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
-    MatSnackBarModule
+    MatSnackBarModule,
   ],
   templateUrl: './explore-organisation.html',
-  styleUrl: './explore-organisation.scss'
+  styleUrl: './explore-organisation.scss',
 })
 export class ExploreOrganisation implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  displayedColumns: string[] = ['organizationId', 'organizationName', 'actions'];
-  centerData: any;
-  dataSource = new MatTableDataSource<any>;
-  isLoading = false;
-  breadcrumbList: any[] = [
-    { label: 'Master Data Management', url: '/master-data-management/organisation/' },
-    { label: 'Explore Organisation', url: '/master-data-management/organisation/' }
-  ];
+  private router = inject(Router);
+  private cdRef = inject(ChangeDetectorRef);
+  private organisationService = inject(OrganisationService);
+  private breadcrumbService = inject(BreadcrumbService);
+  private snackBar = inject(MatSnackBar);
 
-  constructor(
-    private router: Router,
-    private cdRef: ChangeDetectorRef,
-    private organisationService: OrganisationService,
-    private breadcrumbService: BreadcrumbService,
-    private snackBar: MatSnackBar
-  ) { }
+  displayedColumns: string[] = ['organizationId', 'organizationName', 'actions'];
+  centerData = [];
+  dataSource = new MatTableDataSource();
+  breadcrumbList = [
+    { label: 'Master Data Management', url: '/master-data-management/organisation/' },
+    { label: 'Explore Organisation', url: '/master-data-management/organisation/' },
+  ];
 
   ngOnInit() {
     this.breadcrumbService.setBreadcrumbs(this.breadcrumbList);
@@ -53,22 +55,16 @@ export class ExploreOrganisation implements OnInit, AfterViewInit {
   }
 
   getAllCenters() {
-    this.isLoading = true;
     this.organisationService.getOrganisations().subscribe({
       next: (response) => {
-        this.isLoading = false;
         this.centerData = response;
         this.dataSource.data = this.centerData;
         this.cdRef.detectChanges();
       },
+
       error: (err) => {
-        this.isLoading = false;
         this.cdRef.detectChanges();
-        this.snackBar.open('Something went wrong!', 'Close', {
-          duration: 5000,
-          panelClass: ['snackbar-error']
-        });
-      }
+      },
     });
   }
 
@@ -76,13 +72,14 @@ export class ExploreOrganisation implements OnInit, AfterViewInit {
     this.dataSource.paginator = this.paginator;
   }
 
-  navigateToAddCenter(type: string, data?: any) {
+  navigateToAddCenter(type: string, data: { organizationId: string }) {
     if (type === 'edit') {
-    this.router.navigate(['/master-data-management/organisation/manage-organisation', data.organizationId]);
-    }
-    else {
-    this.router.navigate(['/master-data-management/organisation/manage-organisation']);
+      this.router.navigate([
+        '/master-data-management/organisation/manage-organisation',
+        data.organizationId,
+      ]);
+    } else {
+      this.router.navigate(['/master-data-management/organisation/manage-organisation']);
     }
   }
-
 }

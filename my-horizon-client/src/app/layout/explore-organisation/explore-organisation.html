@@ -1,13 +1,10 @@
 <div class="flex-header">
   <h1 class="h3 mb-0">Explore Organisation</h1>
 </div>
-    <div class="spinner-container" *ngIf="isLoading">
-        <mat-progress-spinner mode="indeterminate" diameter="40" color="primary"></mat-progress-spinner>
-    </div>
-<mat-card *ngIf="!isLoading">
+<mat-card>
   <div class="center-list-header-container">
     <h2 class="center-list-heading">Organisation List</h2>
-    <a matButton (click)="navigateToAddCenter('add')">Add Organisation</a>
+    <button matButton (click)="navigateToAddCenter('add', {organizationId: ''})">Add Organisation</button>
   </div>
   <div class="table-container">
     <table mat-table [dataSource]="dataSource" class="custom-table center-table">
