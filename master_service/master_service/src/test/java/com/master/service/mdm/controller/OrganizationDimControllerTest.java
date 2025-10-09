@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(OrganizationDimController.class)
-@AutoConfigureMockMvc(addFilters = false) // disables Spring Security filters
+@AutoConfigureMockMvc(addFilters = false)
 @Import(OrganizationDimControllerTest.MockServiceConfig.class)
 class OrganizationDimControllerTest {
 
@@ -45,7 +45,6 @@ class OrganizationDimControllerTest {
         }
     }
 
-    // ======= GET /organizations =======
     @Test
     void getAllOrganizations_shouldReturnList() throws Exception {
         OrganizationDimResponse response = OrganizationDimResponse.builder()
@@ -61,7 +60,6 @@ class OrganizationDimControllerTest {
                 .andExpect(jsonPath("$[0].organizationName").value("Org A"));
     }
 
-    // ======= GET /organization/{id} =======
     @Test
     void getOrganizationById_shouldReturnOrganization() throws Exception {
         OrganizationDimResponse response = OrganizationDimResponse.builder()
@@ -88,7 +86,6 @@ class OrganizationDimControllerTest {
                 .andExpect(jsonPath("$.message").value("Organization not found with ID: 999"));
     }
 
-    // ======= POST /organization =======
     @Test
     void saveOrganization_shouldReturnCreatedOrganization() throws Exception {
         OrganizationDimRequest request = new OrganizationDimRequest();
@@ -113,7 +110,7 @@ class OrganizationDimControllerTest {
     @Test
     void saveOrganization_shouldReturnBadRequestForBlankName() throws Exception {
         OrganizationDimRequest request = new OrganizationDimRequest();
-        request.setOrganizationName(""); // Invalid blank name
+        request.setOrganizationName("");
 
         mockMvc.perform(post("/api/mdm/organization")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -139,7 +136,6 @@ class OrganizationDimControllerTest {
                 .andExpect(jsonPath("$.message").value("Organization already exists"));
     }
 
-    // ======= PUT /organization/{id} =======
     @Test
     void updateOrganization_shouldReturnUpdatedOrganization() throws Exception {
         OrganizationDimRequest request = new OrganizationDimRequest();
@@ -163,7 +159,7 @@ class OrganizationDimControllerTest {
     @Test
     void updateOrganization_shouldReturnBadRequestForBlankName() throws Exception {
         OrganizationDimRequest request = new OrganizationDimRequest();
-        request.setOrganizationName(""); // Invalid blank name
+        request.setOrganizationName("");
 
         mockMvc.perform(put("/api/mdm/organization/5")
                         .contentType(MediaType.APPLICATION_JSON)
