@@ -42,7 +42,7 @@ public class UserDimEntity {
     private String emailId;
 
     @Column(name = "password")
-    private String password;
+    private String authValue;
 
     @Column(name = "phone_number")
     private String phoneNumber;

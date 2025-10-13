@@ -49,16 +49,16 @@ public class AuthService {
 
     private TokenResponse handlePasswordGrant(TokenRequest request) {
         String username = request.getLoginId();
-        String password = request.getCredential();
+        String credential = request.getCredential();
 
-        if (username == null || password == null) {
+        if (username == null || credential == null) {
             throw new OAuth2Exception("invalid_request", "Missing username or password");
         }
 
         UserDimEntity user = userRepository.findActiveUserByEmail(username)
-                .orElseThrow(() -> new OAuth2Exception("invalid_grant", "User not found or inactive"));
+                .orElseThrow(() -> new OAuth2Exception("invalid_grant", "User not found"));
 
-        if (!password.equals(user.getPassword())) {
+        if (!user.getAuthValue().equals(credential)) {
             throw new OAuth2Exception("invalid_grant", "Invalid credentials");
         }
 
