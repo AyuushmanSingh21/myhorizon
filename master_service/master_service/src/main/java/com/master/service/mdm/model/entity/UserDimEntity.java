@@ -18,8 +18,9 @@ public class UserDimEntity {
     @Column(name = "user_id")
     private Integer userId;
 
-    @Column(name = "role_id", nullable = false)
-    private Integer role;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "role_id", nullable = false)
+    private UserRoleDimEntity role;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "center_id", nullable = false)

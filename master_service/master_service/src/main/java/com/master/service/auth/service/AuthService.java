@@ -5,20 +5,20 @@ import com.master.service.auth.dto.TokenResponse;
 import com.master.service.auth.exception.OAuth2Exception;
 import com.master.service.auth.config.OAuthClientProperties;
 import com.master.service.auth.config.JwtTokenProperties;
-import com.master.service.auth.model.AppUserEntity;
-import com.master.service.auth.repository.AppUserRepository;
+import com.master.service.mdm.model.entity.UserDimEntity;
+import com.master.service.mdm.repository.UserDimRepository;
 import io.jsonwebtoken.*;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AuthService {
 
-    private final AppUserRepository userRepository;
+    private final UserDimRepository userRepository;
     private final TokenService tokenService;
     private final OAuthClientProperties clientProps;
     private final JwtTokenProperties jwtProps;
 
-    public AuthService(AppUserRepository userRepository,
+    public AuthService(UserDimRepository userRepository,
                        TokenService tokenService,
                        OAuthClientProperties clientProps,
                        JwtTokenProperties jwtProps) {
@@ -49,16 +49,16 @@ public class AuthService {
 
     private TokenResponse handlePasswordGrant(TokenRequest request) {
         String username = request.getLoginId();
-        String credential = request.getCredential();
+        String password = request.getCredential();
 
-        if (username == null || credential == null) {
+        if (username == null || password == null) {
             throw new OAuth2Exception("invalid_request", "Missing username or password");
         }
 
-        AppUserEntity user = userRepository.getAppUserByEmail(username)
-                .orElseThrow(() -> new OAuth2Exception("invalid_grant", "User not found"));
+        UserDimEntity user = userRepository.findActiveUserByEmail(username)
+                .orElseThrow(() -> new OAuth2Exception("invalid_grant", "User not found or inactive"));
 
-        if (!user.getAuthValue().equals(credential)) {
+        if (!password.equals(user.getPassword())) {
             throw new OAuth2Exception("invalid_grant", "Invalid credentials");
         }
 
