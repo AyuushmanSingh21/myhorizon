@@ -12,7 +12,9 @@ public interface UserDimMapper {
     UserDimResponse toResponse(UserDimEntity entity);
 
     @Mapping(target = "userId", ignore = true)
-    @Mapping(target = "role", ignore = true)
     @Mapping(target = "center", ignore = true)
+    @Mapping(target = "role", ignore = true)
+    @Mapping(target = "createdBy", ignore = true)
+    @Mapping(target = "updatedBy", ignore = true)
     UserDimEntity toEntity(UserDimRequest request);
 }

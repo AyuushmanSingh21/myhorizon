@@ -1,22 +1,18 @@
 package com.master.service.mdm.model.response;
 
+import com.master.service.mdm.model.entity.CenterDimEntity;
+import com.master.service.mdm.model.entity.UserRoleDimEntity;
 import lombok.*;
 
 import java.time.LocalDate;
 
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class UserDimResponse {
 
     private Integer userId;
-    private Integer roleId;
-    private String roleName;
-    private Integer centerId;
-    private String centerName;
-
     private String firstName;
     private String middleName;
     private String lastName;
@@ -26,4 +22,7 @@ public class UserDimResponse {
     private String employerCurrentDesignation;
     private String employerHiringRole;
     private String isActive;
+
+    private CenterDimResponse center;
+    private UserRoleDimEntity role;
 }
